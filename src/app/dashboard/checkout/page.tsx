@@ -13,7 +13,7 @@ export default function CheckoutPage() {
   const [loading, setLoading] = useState(true)
   const [checkoutLoading, setCheckoutLoading] = useState(false)
   const [userId, setUserId] = useState<string | null>(null)
-  
+
   // STATE UNTUK PROFILE
   const [profile, setProfile] = useState<any>(null)
 
@@ -60,7 +60,7 @@ export default function CheckoutPage() {
         .select('*')
         .eq('id', session.user.id)
         .single()
-      
+
       if (profileData) {
         setProfile(profileData)
       }
@@ -163,7 +163,7 @@ export default function CheckoutPage() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] py-12 px-4 sm:px-6 lg:px-8 font-sans text-gray-100 flex justify-center relative">
       <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
+
         {/* Kolom Kiri: Rincian Produk & Pengisian Tanggal + Identitas */}
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center gap-4 border-b border-[#2e2e2e] pb-6">
@@ -239,7 +239,7 @@ export default function CheckoutPage() {
                   type="date"
                   required
                   value={endDate}
-                  min={startDate || todayStr} 
+                  min={startDate || todayStr}
                   max={maxFutureDateStr}
                   onChange={(e) => setEndDate(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0a0a] border border-[#2e2e2e] text-white outline-none focus:border-emerald-500 transition-colors [color-scheme:dark] [&::-webkit-calendar-picker-indicator]:opacity-100 [&::-webkit-calendar-picker-indicator]:brightness-0 [&::-webkit-calendar-picker-indicator]:saturate-100 [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:sepia [&::-webkit-calendar-picker-indicator]:hue-rotate-[100deg]"
@@ -259,8 +259,8 @@ export default function CheckoutPage() {
 
             <div className="bg-amber-900/10 border border-amber-500/30 rounded-xl p-4">
               <label className="flex items-start gap-3 cursor-pointer">
-                <input 
-                  type="checkbox" 
+                <input
+                  type="checkbox"
                   checked={isGuaranteeChecked}
                   onChange={(e) => setIsGuaranteeChecked(e.target.checked)}
                   className="w-5 h-5 mt-0.5 accent-amber-500 bg-gray-700 border-gray-600 rounded shrink-0 cursor-pointer"
@@ -320,7 +320,7 @@ export default function CheckoutPage() {
       {isPaymentModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4">
           <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in duration-200 text-gray-900">
-            
+
             {/* Payment Header */}
             <div className="bg-gray-50 p-4 border-b border-gray-200 flex justify-between items-center">
               <div>
@@ -342,13 +342,13 @@ export default function CheckoutPage() {
 
               {/* Tabs Mode Pembayaran */}
               <div className="flex border border-gray-200 rounded-lg overflow-hidden mb-6">
-                <button 
+                <button
                   onClick={() => setPaymentMethod('qris')}
                   className={`flex-1 py-2 text-sm font-bold transition-colors ${paymentMethod === 'qris' ? 'bg-blue-600 text-white' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'}`}
                 >
                   QRIS
                 </button>
-                <button 
+                <button
                   onClick={() => setPaymentMethod('va')}
                   className={`flex-1 py-2 text-sm font-bold transition-colors ${paymentMethod === 'va' ? 'bg-blue-600 text-white' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'}`}
                 >
@@ -393,7 +393,7 @@ export default function CheckoutPage() {
 
             {/* Payment Footer - Dummy Simulator Button */}
             <div className="p-4 bg-gray-50 border-t border-gray-200">
-              <button 
+              <button
                 onClick={executePaymentSuccess}
                 disabled={checkoutLoading}
                 className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-blue-500/30 disabled:opacity-50"
